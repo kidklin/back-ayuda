@@ -19,7 +19,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # path("api/auth/", include("apps.cuentas.urls")),  # se activa en el Paso 12
+    path("api/auth/", include("apps.cuentas.urls")),  # se activa en el Paso 12
     path("api/sitios/", include("apps.sitios.urls")),
     # Esquema OpenAPI en formato máquina, y Swagger UI para probar la API desde el navegador.
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

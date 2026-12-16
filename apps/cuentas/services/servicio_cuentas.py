@@ -2,7 +2,7 @@
 
 El servicio no sabe de HTTP ni de SQL: recibe datos, aplica reglas y delega el guardado.
 """
-from types import SimpleNamespace
+from django.contrib.auth import get_user_model
 
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
@@ -40,7 +40,7 @@ class ServicioCuentas:
         # Regla 3: la contraseÃ±a debe pasar los validadores de settings.py
         # (mÃ­nimo 8 caracteres, no ser comÃºn, no ser solo nÃºmeros, no parecerse al usuario).
         # El validador de similitud necesita los datos del usuario; se le da un objeto simple.
-        usuario_en_construccion = SimpleNamespace(
+        usuario_en_construccion = get_user_model()(
             username=username, email=email, first_name="", last_name=""
         )
         try:
